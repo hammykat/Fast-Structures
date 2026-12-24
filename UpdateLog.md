@@ -4,9 +4,9 @@
 
 Added enums! Includes:
 * Creating a new enum with a name
-* Selecting an enum that exists
-* Adding a value to an enum (specific / selected)
-* Getting a value from an enum (specific / selected)
+* Selecting an enum that exists (Dropdown)
+* Adding a value to an enum (specific with dropdown / selected)
+* Getting a value from an enum (specific with dropdown / selected)
 * Clearing all enums
 
 > Returns `-1` is the key does not exist in the enum
