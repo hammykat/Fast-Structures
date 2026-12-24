@@ -1,0 +1,21 @@
+# Update log
+
+## v0.2
+
+Added enums! Includes:
+* Creating a new enum with a name
+* Selecting an enum that exists
+* Adding a value to an enum (specific / selected)
+* Getting a value from an enum (specific / selected)
+* Clearing all enums
+
+> Returns `-1` is the key does not exist in the enum
+
+## v0.1
+
+Added objects! Includes:
+* Creating a new object (with a name)
+* Setting a specific object's field
+* Getting an object's field
+* Checking if an object has a field
+
