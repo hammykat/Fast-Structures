@@ -1,5 +1,13 @@
 # Update log
 
+## v0.35
+
+Fixed project, improved features.
+
+* Getting all the fields in a class
+* Changed ID to be more unique
+* Fixed bugs
+
 ## v0.3
 
 Added new features to objects!

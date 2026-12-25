@@ -19,7 +19,8 @@
         }
 
         getFieldNames() {
-            return [...this.maps.keys()];
+            let keys = [...this.maps.keys()];
+            return (keys.length > 0)? keys : [''];
         }
     }
 
@@ -54,7 +55,8 @@
         }
 
         getKeys() {
-            return [...this.map.keys()];
+            let keys = [...this.map.keys()];
+            return (keys.length > 0)? keys : [''];
         }
 
         containsKey(name) {
@@ -63,14 +65,15 @@
     }
 
     function toFloat(value) {
-    const num = Number(String(value ?? '').trim());
-    return Number.isFinite(num) ? num : null;
+        const num = Number(String(value ?? '').trim());
+        return Number.isFinite(num) ? num : null;
     }
 
     let Objects = new Map();
     let SelectedObject = '';
     let ClassBeingDefined = '';
     let ClassTemplates = new Map();
+    let ActiveClassByThread = new Map();
 
     let Enums = new Map();
     let SelectedEnum = '';
@@ -232,6 +235,17 @@
                     Value: {
                         type: Scratch.ArgumentType.STRING,
                         defaultValue: '0'
+                    }
+                }
+            },
+            {
+                opcode: 'GetFieldsInClass',
+                text: 'Get fields in class [Name]',
+                blockType: Scratch.BlockType.REPORTER,
+                arguments: {
+                    Name: {
+                        type: Scratch.ArgumentType.STRING,
+                        menu: 'ClassesMenu'
                     }
                 }
             },
@@ -432,21 +446,28 @@
     DefineClass(args, util) {
         const className = String(args.Name ?? '').trim();
         if (!className) return;
-        ClassBeingDefined = className;
-        ClassTemplates.set(className, new CustomObject())
+
+        ClassTemplates.set(className, new CustomObject());
+        if (util && util.thread) {
+            ActiveClassByThread.set(util.thread, className);
+        }
 
         // Run the inner stack once (isLoop = false)
         util.startBranch(1, false);
-
-        // At the end of the loop
-        ClassBeingDefined = '';
     }
 
-    NewField(args) {
+    NewField(args, util) {
         const name = String(args.Name ?? '').trim();
-        if(!name || !ClassBeingDefined) return;
+        if (!name) return;
+
+        const activeClass = util && util.thread
+            ? ActiveClassByThread.get(util.thread)
+            : ClassBeingDefined;
+
+        if (!activeClass || !ClassTemplates.has(activeClass)) return;
+
         let val = toFloat(args.Value);
-        ClassTemplates.get(ClassBeingDefined).setField(name, (val != null)? val : args.Value);
+        ClassTemplates.get(activeClass).setField(name, (val != null) ? val : args.Value);
     }
 
     NewObjectWithClass(args) {
@@ -454,6 +475,12 @@
         const className = String(args.ClassName ?? '').trim();
         if(!name || !className) return;
         Objects.set(name, this.createInstance(className));
+    }
+
+    GetFieldsInClass(args) {
+        const name = String(args.Name ?? '').trim();
+        if(!name || !ClassTemplates.has(name)) return [''];
+        return ClassTemplates.get(name).getFieldNames();
     }
 
     // Isn't called by user
@@ -494,10 +521,11 @@
         return (keys.length > 0)? keys : [''];
     }
     GetAllFieldsInSelectedObject() {
-        if(!SelectedObject) return [''];
+        if (!SelectedObject || !Objects.has(SelectedObject)) return [''];
         let keys = Objects.get(SelectedObject).getFieldNames();
-        return (keys.length > 0)? keys : [''];
+        return (keys.length > 0) ? keys : [''];
     }
+
 
 
     CreateNewEnum(args) {
