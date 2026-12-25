@@ -78,7 +78,7 @@ let SelectedEnum = '';
   class FastStructures {
     getInfo() {
       return {
-        id: 'faststructuresv03',
+        id: 'hammykat_faststructures',
         name: 'Fast Structures',
         blocks: [
             {
