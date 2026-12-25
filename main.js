@@ -1,84 +1,84 @@
-class CustomObject {
-    constructor() {
-        this.maps = new Map();
-    }
-
-    setField(name, value) {
-        this.maps.set(name, value);
-    }
-
-    getField(name) {
-        return this.maps.get(name);
-    }
-
-    hasField(name) {
-        return this.maps.has(name);
-    }
-
-    getFieldNames() {
-        return [...this.maps.keys()];
-    }
-}
-
-class Enum {
-    constructor() {
-        this.map = new Map();
-        this.numOfKeys = 0;
-        this.nextId = 1;
-    }
-
-    addKey(name) {
-        if(!this.map.has(name)) {
-            this.numOfKeys++;
-            this.nextId++;
-            this.map.set(name, this.nextId);
-        }
-    }
-
-    getKeyVal(name) {
-        if(this.map.has(name)) {
-            return this.map.get(name);
-        } else {
-            return -1;
-        }
-    }
-
-    removeKey(name) {
-        if(this.map.has(name)) {
-            this.map.delete(name);
-            this.numOfKeys--;
-        }
-    }
-
-    getKeys() {
-        return [...this.map.keys()];
-    }
-
-    containsKey(name) {
-        return this.map.has(name);
-    }
-}
-
-function toFloat(value) {
-  const num = Number(String(value ?? '').trim());
-  return Number.isFinite(num) ? num : null;
-}
-
-let Objects = new Map();
-let SelectedObject = '';
-let ClassBeingDefined = '';
-let ClassTemplates = new Map();
-
-let Enums = new Map();
-let SelectedEnum = '';
-
 (function (Scratch) {
   'use strict';
+
+    class CustomObject {
+        constructor() {
+            this.maps = new Map();
+        }
+
+        setField(name, value) {
+            this.maps.set(name, value);
+        }
+
+        getField(name) {
+            return this.maps.get(name);
+        }
+
+        hasField(name) {
+            return this.maps.has(name);
+        }
+
+        getFieldNames() {
+            return [...this.maps.keys()];
+        }
+    }
+
+    class Enum {
+        constructor() {
+            this.map = new Map();
+            this.numOfKeys = 0;
+            this.nextId = 1;
+        }
+
+        addKey(name) {
+            if(!this.map.has(name)) {
+                this.numOfKeys++;
+                this.nextId++;
+                this.map.set(name, this.nextId);
+            }
+        }
+
+        getKeyVal(name) {
+            if(this.map.has(name)) {
+                return this.map.get(name);
+            } else {
+                return -1;
+            }
+        }
+
+        removeKey(name) {
+            if(this.map.has(name)) {
+                this.map.delete(name);
+                this.numOfKeys--;
+            }
+        }
+
+        getKeys() {
+            return [...this.map.keys()];
+        }
+
+        containsKey(name) {
+            return this.map.has(name);
+        }
+    }
+
+    function toFloat(value) {
+    const num = Number(String(value ?? '').trim());
+    return Number.isFinite(num) ? num : null;
+    }
+
+    let Objects = new Map();
+    let SelectedObject = '';
+    let ClassBeingDefined = '';
+    let ClassTemplates = new Map();
+
+    let Enums = new Map();
+    let SelectedEnum = '';
 
   class FastStructures {
     getInfo() {
       return {
-        id: 'hammykat_faststructures',
+        id: 'hammykatfaststructures',
         name: 'Fast Structures',
         blocks: [
             {
