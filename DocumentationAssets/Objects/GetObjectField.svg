@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1"><style xmlns="http://www.w3.org/1999/xhtml">
+    .blocklyText {
+        fill: #fff;
+        font-family: "Helvetica Neue", Helvetica, sans-serif;
+        font-size: 12pt;
+        font-weight: 500;
+    }
+    .blocklyNonEditableText&gt;text, .blocklyEditableText&gt;text {
+        fill: #575E75;
+    }
+    .blocklyDropdownText {
+        fill: #fff !important;
+    }
+    </style><g data-id="u(q7U~s`Im8$KpxOgox[" class="blocklyDraggable blocklySelected" data-shapes="reporter round" data-category="Fast Structures" transform="translate(0,0) "><path class="blocklyPath blocklyBlockBackground" stroke="#0B8E69" fill="#0FBD8C" fill-opacity="1" d="m 0,0 m 20,0 H 305.38888931274414 a 20 20 0 0 1 0 40 H 20 a 20 20 0 0 1 0 -40 z"/><g data-id="@yk|ncHC,0=dA=#H-eZh" data-argument-type="text" style="cursor: text;" data-shapes="argument round" transform="translate(92.94444274902344,4)"><path class="blocklyPath blocklyBlockBackground" stroke="#0B8E69" fill="#FFFFFF" fill-opacity="1" d="m 0,0 m 16,0 H 73.5740737915039 a 16 16 0 0 1 0 32 H 16 a 16 16 0 0 1 0 -32 z"/><g class="blocklyEditableText" transform="translate(8, 0) "><text class="blocklyText" x="36.78703689575195" y="18" dominant-baseline="middle" dy="0" text-anchor="middle">myObject</text></g></g><g data-id="_0/EPVJ1j.naB;C,|3K)" data-argument-type="text" style="cursor: text;" data-shapes="argument round" transform="translate(243.37036895751953,4)"><path class="blocklyPath blocklyBlockBackground" stroke="#0B8E69" fill="#FFFFFF" fill-opacity="1" d="m 0,0 m 16,0 H 62.01852035522461 a 16 16 0 0 1 0 32 H 16 a 16 16 0 0 1 0 -32 z"/><g class="blocklyEditableText" transform="translate(8, 0) "><text class="blocklyText" x="31.009260177612305" y="18" dominant-baseline="middle" dy="0" text-anchor="middle">myField</text></g></g><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="36.47222137451172" transform="translate(12, 20) ">Get object</text><path class="blocklyPath" style="visibility: hidden" d="" fill="#0B8E69"/><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="22.425926208496094" transform="translate(190.51851654052734, 20) ">'s field</text><path class="blocklyPath" style="visibility: hidden" d="" fill="#0B8E69"/></g></svg>

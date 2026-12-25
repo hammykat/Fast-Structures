@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1"><style xmlns="http://www.w3.org/1999/xhtml">
+    .blocklyText {
+        fill: #fff;
+        font-family: "Helvetica Neue", Helvetica, sans-serif;
+        font-size: 12pt;
+        font-weight: 500;
+    }
+    .blocklyNonEditableText&gt;text, .blocklyEditableText&gt;text {
+        fill: #575E75;
+    }
+    .blocklyDropdownText {
+        fill: #fff !important;
+    }
+    </style><g data-id="q^/I|imrbg$ag8MSCZ:w" class="blocklyDraggable blocklySelected" data-shapes="stack" data-category="Fast Structures" transform="translate(0,0) "><path class="blocklyPath blocklyBlockBackground" stroke="#0B8E69" fill="#0FBD8C" fill-opacity="1" d="m 0,4 A 4,4 0 0,1 4,0 H 12 c 2 0 3 1 4 2 l 4 4 c 1 1 2 2 4 2 h 12 c 2 0 3 -1 4 -2 l 4 -4 c 1 -1 2 -2 4 -2 H 238.53704071044922 a 4,4 0 0,1 4,4 v 40  a 4,4 0 0,1 -4,4 H 48   c -2 0 -3 1 -4 2 l -4 4 c -1 1 -2 2 -4 2 h -12 c -2 0 -3 -1 -4 -2 l -4 -4 c -1 -1 -2 -2 -4 -2 H 4 a 4,4 0 0,1 -4,-4 z"/><g data-id="jqJ$}OSBSzU?Wu|W_;h6" data-argument-type="text" style="cursor: text;" data-shapes="argument round" transform="translate(144.9629669189453,8.000000000000455)"><path class="blocklyPath blocklyBlockBackground" stroke="#0B8E69" fill="#FFFFFF" fill-opacity="1" d="m 0,0 m 16,0 H 73.5740737915039 a 16 16 0 0 1 0 32 H 16 a 16 16 0 0 1 0 -32 z"/><g class="blocklyEditableText" transform="translate(8, 0) "><text class="blocklyText" x="36.78703689575195" y="18" dominant-baseline="middle" dy="0" text-anchor="middle">myObject</text></g></g><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="64.48148345947266" transform="translate(8, 24) ">Create new object</text><path class="blocklyPath" style="visibility: hidden" d="" fill="#0B8E69"/></g></svg>
