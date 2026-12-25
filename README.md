@@ -2,21 +2,16 @@
 
 A Penguinmod extension giving flexible tools for data management. It includes Objects (in which you can store custom fields) and enums (creating new keys, enums, etc), while being extremely easy to use.
 
+Every function is very self explanatory, so I won't go into full depth for each of them. But here's how they work and what they are:
+
 ## Objects
 
-Use this block to create a new object. Input the name of the object.
+Objects are just collections of custom data. Store fields in them, retrieve and modify them too! :3
 
-![Object creation block](DocumentationAssets/Objects/CreateObject.svg)
+For example, you could have a custom object with the fields of x, y, health, and damage, compressed into one object so that you don't need to store messy separate variables for each field. Since data is stored separately, you can easily create custom data for specific purposes without thinking about other data.
 
-Use this block to set the field of an object. Input the object, field, and value you want to set the field to.
+## Enums
 
-![Set object field block](DocumentationAssets/Objects/SetObjectField.svg)
+Enums are values (stored as integers) that can be retrieved using a key. Their key purpose is to really just be used to track states and use in if statements. 
 
-Use this block to get the value of a specific field in an object. Input the object name and the field.
-
-![Get object field block](DocumentationAssets/Objects/GetObjectField.svg)
-
-Use this block to check if a specific object has a field. Input the object name and the field.
-
-![Object has field block](DocumentationAssets/Objects/ObjectHasField.svg)
-
+For example, you could create a new key to an enum called 'walking', then store it into a variable. Then, instead of checking if he variable is equal to a value, you can check if the variable is equal to a certain key in the enum. It avoids string comparisons to keep it fast by storing keys as plain numbers. You can also check if a key exists inside an enum to make sure the right value is being used!
