@@ -1,8 +1,18 @@
 # Update log
 
+## v0.3
+
+Added new features to objects!
+
+* Object classes with premade fields
+* Dropwdowns for ease of use
+* Deletion of objects safely
+* Selecting a certain object
+
 ## v0.2
 
 Added enums! Includes:
+
 * Creating a new enum with a name
 * Selecting an enum that exists (Dropdown)
 * Adding a value to an enum (specific with dropdown / selected)
@@ -14,8 +24,8 @@ Added enums! Includes:
 ## v0.1
 
 Added objects! Includes:
+
 * Creating a new object (with a name)
 * Setting a specific object's field
 * Getting an object's field
 * Checking if an object has a field
-

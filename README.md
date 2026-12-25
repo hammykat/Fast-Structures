@@ -12,6 +12,10 @@ For example, you could have a custom object with the fields of x, y, health, and
 
 ## Enums
 
-Enums are values (stored as integers) that can be retrieved using a key. Their key purpose is to really just be used to track states and use in if statements. 
+Enums are values (stored as integers) that can be retrieved using a key. Their key purpose is to really just be used to track states and use in if statements.
 
 For example, you could create a new key to an enum called 'walking', then store it into a variable. Then, instead of checking if he variable is equal to a value, you can check if the variable is equal to a certain key in the enum. It avoids string comparisons to keep it fast by storing keys as plain numbers. You can also check if a key exists inside an enum to make sure the right value is being used!
+
+## Using it in your project
+
+In your project, go to the extensions in the bottom left corner. Then, click `load a custom extension`, and then copy paste the code or download and then drag and drop the file 'main.js'. It'll create a new block category called 'Fast Structures' that you can then use in your project!

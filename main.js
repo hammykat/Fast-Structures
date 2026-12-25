@@ -65,6 +65,10 @@ function toFloat(value) {
 }
 
 let Objects = new Map();
+let SelectedObject = '';
+let ClassBeingDefined = '';
+let ClassTemplates = new Map();
+
 let Enums = new Map();
 let SelectedEnum = '';
 
@@ -94,17 +98,44 @@ let SelectedEnum = '';
                 }
             },
             {
+                opcode: 'SelectObject',
+                text: 'Select object [Name]',
+                blockType: Scratch.BlockType.COMMAND,
+                arguments: {
+                    Name: {
+                        type: Scratch.ArgumentType.STRING,
+                        menu: 'ObjectsMenu'
+                    }
+
+                }
+            },
+            {
                 opcode: 'SetObjectField',
                 text: 'Set object [Name]\'s field [Field] to [Value]',
                 blockType: Scratch.BlockType.COMMAND,
                 arguments: {
                     Name: {
                         type: Scratch.ArgumentType.STRING,
-                        defaultValue: 'myObject'
+                        menu: 'ObjectsMenu'
                     },
                     Field: {
                         type: Scratch.ArgumentType.STRING,
                         defaultValue: 'myField'
+                    },
+                    Value: {
+                        type: Scratch.ArgumentType.STRING,
+                        defaultValue: '0'
+                    },
+                }
+            },
+            {
+                opcode: 'SetSelectedObjectField',
+                text: 'Set selected object\'s field [Field] to [Value]',
+                blockType: Scratch.BlockType.COMMAND,
+                arguments: {
+                    Field: {
+                        type: Scratch.ArgumentType.STRING,
+                        menu: 'ObjectFieldsMenu'
                     },
                     Value: {
                         type: Scratch.ArgumentType.STRING,
@@ -119,8 +150,19 @@ let SelectedEnum = '';
                 arguments: {
                     Name: {
                         type: Scratch.ArgumentType.STRING,
-                        defaultValue: 'myObject'
+                        menu: 'ObjectsMenu'
                     },
+                    Field: {
+                        type: Scratch.ArgumentType.STRING,
+                        defaultValue: 'myField'
+                    }
+                }
+            },
+            {
+                opcode: 'GetSelectedObjectField',
+                text: 'Get selected object\'s field [Field]',
+                blockType: Scratch.BlockType.REPORTER,
+                arguments: {
                     Field: {
                         type: Scratch.ArgumentType.STRING,
                         defaultValue: 'myField'
@@ -134,7 +176,7 @@ let SelectedEnum = '';
                 arguments: {
                     Name: {
                         type: Scratch.ArgumentType.STRING,
-                        defaultValue: 'myObject'
+                        menu: 'ObjectsMenu'
                     },
                     Field: {
                         type: Scratch.ArgumentType.STRING,
@@ -142,6 +184,76 @@ let SelectedEnum = '';
                     }
                 }
             },
+            {
+                opcode: 'SelectedObjectHasField',
+                text: 'Selected object has field [Field]?',
+                blockType: Scratch.BlockType.BOOLEAN,
+                arguments: {
+                    Field: {
+                        type: Scratch.ArgumentType.STRING,
+                        defaultValue: 'myField'
+                    }
+                }
+            },
+            {
+                opcode: 'DeleteObject',
+                text: 'Delete object [Name]',
+                blockType: Scratch.BlockType.COMMAND,
+                arguments: {
+                    Name: {
+                        type: Scratch.ArgumentType.STRING,
+                        menu: 'ObjectsMenu'
+                    }
+                }
+            },
+
+            // Classes -------------------------------------
+
+            {
+                opcode: 'DefineClass',
+                text: 'Define class [Name]',
+                blockType: Scratch.BlockType.LOOP,
+                isTerminal: true,
+                arguments: {
+                    Name: {
+                        type: Scratch.ArgumentType.STRING,
+                        defaultValue: 'myClass'
+                    }
+                }
+            },
+            {
+                opcode: 'NewField',
+                text: 'Field [Name] with value [Value]',
+                blockType: Scratch.BlockType.COMMAND,
+                arguments: {
+                    Name: {
+                        type: Scratch.ArgumentType.STRING,
+                        defaultValue: 'myField'
+                    },
+                    Value: {
+                        type: Scratch.ArgumentType.STRING,
+                        defaultValue: '0'
+                    }
+                }
+            },
+            {
+                opcode: 'NewObjectWithClass',
+                text: 'Create new object [Name] with class [ClassName]',
+                blockType: Scratch.BlockType.COMMAND,
+                arguments: {
+                    Name: {
+                        type: Scratch.ArgumentType.STRING,
+                        defaultValue: 'myObject'
+                    },
+                    ClassName: {
+                        type: Scratch.ArgumentType.STRING,
+                        menu: 'ClassesMenu'
+                    }
+                }
+            },
+
+            // Enums ---------------------------------------
+
             {
                 blockType: Scratch.BlockType.LABEL,
                 text: 'Enums'
@@ -236,6 +348,18 @@ let SelectedEnum = '';
             ValuesInEnumMenu: {
                 acceptReporters: false,
                 items: 'GetAllValuesInSelectedEnum'
+            },
+            ClassesMenu: {
+                acceptReporters: false,
+                items: 'GetAllClasses'
+            },
+            ObjectsMenu: {
+                acceptReporters: true,
+                items: 'GetAllObjects'
+            },
+            ObjectFieldsMenu: {
+                acceptReporters: true,
+                items: 'GetAllFieldsInSelectedObject'
             }
         }
       };
@@ -248,6 +372,12 @@ let SelectedEnum = '';
         Objects.set(name, new CustomObject());
     }
 
+    SelectObject(args) {
+        const name = String(args.Name ?? '');
+        if(!name || !Objects.has(name)) return;
+        SelectedObject = name;
+    }
+
     // Creates field if not exists
     SetObjectField(args) {
         const name = String(args.Name ?? '');
@@ -255,6 +385,11 @@ let SelectedEnum = '';
             let val = toFloat(args.Value);
             Objects.get(name).setField(args.Field, (val == null)? args.Value : val);
         } 
+    }
+    SetSelectedObjectField(args) {
+        if(!SelectedObject) return;
+        let val = toFloat(args.Value);
+        Objects.get(SelectedObject).setField(args.Field, (val == null)? args.Value : val);
     }
 
     // Gets the object's field
@@ -267,25 +402,101 @@ let SelectedEnum = '';
         }
         return '';
     }
+    GetSelectedObjectField(args) {
+        if(!SelectedObject) return;
+        let raw_val = Objects.get(SelectedObject).getField(args.Field);
+        if(raw_val == null) return '';
+        let val = toFloat(raw_val);
+        return (val == null)? String(raw_val ?? '') : val;
+    }
 
     ObjectHasField(args) {
-        if(Objects.has(args.Name)) {
+        const name = String(args.Name ?? '');
+        if(name && Objects.has(name)) {
             return Boolean(Objects.get(args.Name).hasField(args.Field));
         }
         return false;
     }
+    SelectedObjectHasField(args) {
+        if(!SelectedObject) return false;
+        return Boolean(Objects.get(SelectedObject).hasField(args.Field));
+    }
 
+    DeleteObject(args) {
+        const name = String(args.Name ?? '');
+        if(name && Objects.has(name)) {
+            if(SelectedObject == name) SelectedObject = '';
+            Objects.delete(name);
+        }
+    }
+
+    DefineClass(args, util) {
+        const className = String(args.Name ?? '').trim();
+        if (!className) return;
+        ClassBeingDefined = className;
+        ClassTemplates.set(className, new CustomObject())
+
+        // Run the inner stack once (isLoop = false)
+        util.startBranch(1, false);
+
+        // At the end of the loop
+        ClassBeingDefined = '';
+    }
+
+    NewField(args) {
+        const name = String(args.Name ?? '').trim();
+        if(!name || !ClassBeingDefined) return;
+        let val = toFloat(args.Value);
+        ClassTemplates.get(ClassBeingDefined).setField(name, (val != null)? val : args.Value);
+    }
+
+    NewObjectWithClass(args) {
+        const name = String(args.Name ?? '').trim();
+        const className = String(args.ClassName ?? '').trim();
+        if(!name || !className) return;
+        Objects.set(name, this.createInstance(className));
+    }
+
+    // Isn't called by user
+    createInstance(className) {
+        const template = ClassTemplates.get(className);
+        const instance = new CustomObject();
+
+        if (template) {
+            for (const [key, value] of template.maps.entries()) {
+                // structuredClone handles nested arrays/objects safely; fallback if needed
+                const clonedValue =
+                    typeof structuredClone === 'function' ? structuredClone(value) : value;
+                instance.setField(key, clonedValue);
+            }
+        }
+
+        return instance;
+    }
 
     // Enums ------------------------------------------------
 
     // Menus
     GetAllEnums() {
         const keys = [...Enums.keys()]; 
-        return keys.length > 0 ? keys : [''];
+        return (keys.length > 0)? keys : [''];
     }
     GetAllValuesInSelectedEnum() {
         if(!SelectedEnum) return [''];
         let keys = Enums.get(SelectedEnum).getKeys();
+        return (keys.length > 0)? keys : [''];
+    }
+    GetAllClasses() {
+        const keys = [...ClassTemplates.keys()]; 
+        return (keys.length > 0)? keys : [''];
+    }
+    GetAllObjects() {
+        const keys = [...Objects.keys()]; 
+        return (keys.length > 0)? keys : [''];
+    }
+    GetAllFieldsInSelectedObject() {
+        if(!SelectedObject) return [''];
+        let keys = Objects.get(SelectedObject).getFieldNames();
         return (keys.length > 0)? keys : [''];
     }
 
