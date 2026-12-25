@@ -19,3 +19,5 @@ For example, you could create a new key to an enum called 'walking', then store 
 ## Using it in your project
 
 In your project, go to the extensions in the bottom left corner. Then, click `load a custom extension`, and then copy paste the code or download and then drag and drop the file 'main.js'. It'll create a new block category called 'Fast Structures' that you can then use in your project!
+
+> Make sure to tick 'run as unsandboxed' or else it might not run!

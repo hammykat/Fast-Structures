@@ -213,7 +213,6 @@
                 opcode: 'DefineClass',
                 text: 'Define class [Name]',
                 blockType: Scratch.BlockType.LOOP,
-                isTerminal: true,
                 arguments: {
                     Name: {
                         type: Scratch.ArgumentType.STRING,
