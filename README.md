@@ -6,7 +6,7 @@ A Penguinmod extension giving flexible tools for data management. It includes Ob
 
 Create a new object with a name using:
 
-![Object creation block](DocumentationAssets/CreateObject.svg)
+![Object creation block](DocumentationAssets/Objects/CreateObject.svg)
 
 Use this block to create a new object. Input the name of the object.
 
